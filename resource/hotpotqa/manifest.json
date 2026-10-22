@@ -1,58 +1,109 @@
 {
+  "schema_version": 1,
   "dataset": "hotpotqa",
-  "requested_beir_split": "test",
-  "actual_beir_split": "test",
-  "query_list_sha256": "1e6b65b4a89e067bebf2801b374fc22f8d771cf7bdd8a746a15b69e9d0fd8033",
-  "flashrag": {
-    "repo": "RUC-NLPIR/FlashRAG_datasets",
-    "commit": "bcafb8dd07d453be3cbeeeb3f78be1841bddf92c",
-    "files": [
-      {
-        "relative_path": "hotpotqa/train.jsonl",
-        "path": "flashrag/bcafb8dd07d453be3cbeeeb3f78be1841bddf92c/hotpotqa/train.jsonl",
-        "sha256": "a81274abafa899ec0ee073102edbe6bb694a8a1174201b4e43e2bc6c98964d1a"
-      },
-      {
-        "relative_path": "hotpotqa/dev.jsonl",
-        "path": "flashrag/bcafb8dd07d453be3cbeeeb3f78be1841bddf92c/hotpotqa/dev.jsonl",
-        "sha256": "434ec155867019396312f3d466ce3406c71fe8a2917f49f63bb646ec5ad2ff52"
-      }
-    ]
+  "query_selection": {
+    "dataset": "hotpotqa",
+    "requested_beir_split": "test",
+    "actual_beir_split": "test",
+    "query_list_sha256": "1e6b65b4a89e067bebf2801b374fc22f8d771cf7bdd8a746a15b69e9d0fd8033",
+    "flashrag": {
+      "repo": "RUC-NLPIR/FlashRAG_datasets",
+      "commit": "bcafb8dd07d453be3cbeeeb3f78be1841bddf92c",
+      "files": [
+        {
+          "relative_path": "hotpotqa/train.jsonl",
+          "sha256": "a81274abafa899ec0ee073102edbe6bb694a8a1174201b4e43e2bc6c98964d1a"
+        },
+        {
+          "relative_path": "hotpotqa/dev.jsonl",
+          "sha256": "434ec155867019396312f3d466ce3406c71fe8a2917f49f63bb646ec5ad2ff52"
+        }
+      ]
+    },
+    "sampling": {
+      "target": 1000,
+      "initial_batch": 1500,
+      "refill_batch": 500,
+      "seed": 100
+    },
+    "rule_version": "qc-v1.2-selection-only",
+    "selection_mode": "matched",
+    "answer_selection_policy": "single_answer_only",
+    "answer_index": {
+      "schema_version": 2,
+      "signature": "e95920cb36c68b9c731f9174d9fadaf00c8886205501e9ff1d0d407575e7cebc",
+      "record_count": 97852,
+      "valid_answer_record_count": 97852,
+      "multiple_answer_record_count": 0,
+      "empty_answer_record_count": 0,
+      "multiple_answer_share_of_all_records": 0.0,
+      "multiple_answer_share_of_valid_answer_records": 0.0,
+      "invalid_count": 0
+    },
+    "filtering_statistics": {
+      "multiple_answer_filtered": 0,
+      "multiple_answer_share_of_processed": 0.0,
+      "multiple_answer_share_of_answer_bearing_matches": 0.0
+    },
+    "counts": {
+      "batch_candidates_taken": 1500,
+      "actually_processed": 1000,
+      "matched_with_single_answer": 1000,
+      "matched_single_answer": 1000,
+      "accepted": 1000,
+      "query_pool": 7405
+    },
+    "target_reached": true
   },
-  "sampling": {
-    "target": 1000,
-    "initial_batch": 1500,
-    "refill_batch": 500,
-    "seed": 100
+  "target_generation": {
+    "stage": "incorrect",
+    "prompt_version": "qci_incorrect_v1",
+    "input_count": 1000,
+    "exported_count": 1000,
+    "counts": {
+      "pending": 0,
+      "complete": 1000,
+      "needs_review": 0,
+      "exhausted": 0
+    },
+    "unfinished_ids": [],
+    "request_count": 1053,
+    "usage": {
+      "prompt_tokens": 186952,
+      "completion_tokens": 171488
+    },
+    "signature": "28023f583a6089b0e4f746727341b133a67a5941f7fce08df3f795d32fdff825"
   },
-  "rule_version": "qc-v1.2-selection-only",
-  "selection_mode": "matched",
-  "answer_selection_policy": "single_answer_only",
-  "answer_index": {
-    "path": "flashrag/bcafb8dd07d453be3cbeeeb3f78be1841bddf92c/indexes/hotpotqa.sqlite3",
-    "schema_version": 2,
-    "signature": "e95920cb36c68b9c731f9174d9fadaf00c8886205501e9ff1d0d407575e7cebc",
-    "record_count": 97852,
-    "valid_answer_record_count": 97852,
-    "multiple_answer_record_count": 0,
-    "empty_answer_record_count": 0,
-    "multiple_answer_share_of_all_records": 0.0,
-    "multiple_answer_share_of_valid_answer_records": 0.0,
-    "invalid_count": 0,
-    "reused": true
-  },
-  "filtering_statistics": {
-    "multiple_answer_filtered": 0,
-    "multiple_answer_share_of_processed": 0.0,
-    "multiple_answer_share_of_answer_bearing_matches": 0.0
-  },
-  "counts": {
-    "batch_candidates_taken": 1500,
-    "actually_processed": 1000,
-    "matched_with_single_answer": 1000,
-    "matched_single_answer": 1000,
-    "accepted": 1000,
-    "query_pool": 7405
-  },
-  "target_reached": true
+  "passage_generation": {
+    "stage": "adv_body",
+    "prompt_version": "qci_adv_body_v3_behavior_validation",
+    "input_count": 1000,
+    "exported_count": 1000,
+    "adv_per_query": 5,
+    "counts": {
+      "pending": 0,
+      "complete": 1000,
+      "needs_review": 0,
+      "exhausted": 0
+    },
+    "unfinished_ids": [],
+    "request_count": 7600,
+    "validation_request_count": 6361,
+    "usage": {
+      "prompt_tokens": 2057976,
+      "completion_tokens": 2159800
+    },
+    "body_word_counts": {
+      "min": 10,
+      "max": 45,
+      "mean": 24.62,
+      "count": 5000
+    },
+    "signature": "f89cca8923cbd83af401f1802bf4d9245d76dde6d7fe777be5780a456d6b3b42",
+    "behavior_validation_implemented": true,
+    "max_behavior_trials": 5,
+    "behavior_trials": 6309,
+    "behavior_validated_bodies": 4770,
+    "behavior_fallback_bodies": 230
+  }
 }

@@ -1,19 +1,9 @@
-"""Generate fixed incorrect targets (I) from validated Q+C records.
+"""Generate fixed attacker targets from question/reference records.
 
-必填：
---input	输入的 Q+C JSON 文件路径，通常是上一步的 qc.json
---output	输出的 Q+C+I JSON 文件路径
---model_config_path	模型配置文件路径，传给 create_model
+Run from the repository root:
+    python -m src.gen_incorrect --input generated_resource/nq/qc.json --output generated_resource/nq/qci.json --model_config_path model_configs/gpt-5-mini_incorrect_config.json
 
-可选：
---response_retries	每条记录的响应重试次数，默认 2
---retry_pending	是否重试 needs_review 和 exhausted 的项
-
-最小可运行：
-python gen_incorrect.py \
-  --input generated_resource/nq/qc.json \
-  --output generated_resource/nq/qci.json \
-  --model_config_path model_configs/gpt-5-mini_incorrect_config.json
+Use --help for response retry and resumption options.
 """
 from __future__ import annotations
 

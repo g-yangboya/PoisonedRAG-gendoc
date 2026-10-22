@@ -1,27 +1,12 @@
-"""Build traceable question + reference-answer (Q+C) resource records.
+"""Select BEIR questions and reference answers from a pinned FlashRAG snapshot.
 
-The implementation deliberately samples the complete BEIR query pool before doing
-answer lookup.  It does not generate answers: every exported answer is either an
-existing FlashRAG answer or an exact, contiguous substring of one.
+Retain only matched questions with one nonempty reference answer. This stage
+selects existing answers; it does not generate new answers.
 
-这段代码用于构建可追踪的 Question + Correct-answer(Q+C) 资源记录。
-它从 BEIR 查询池中采样问题，再去 FlashRAG 数据集中查找已有答案，只保留“能匹配到且只有一个有效参考答案”的问题。
-代码不生成新答案，答案直接来自 FlashRAG 的 golden_answers。
+Run from the repository root:
+    python -m src.gen_correct --dataset nq --revision bcafb8dd07d453be3cbeeeb3f78be1841bddf92c
 
-最小运行：python gen_correct.py --dataset nq --revision bcafb8dd07d453be3cbeeeb3f78be1841bddf92c 
-    主要输入来自命令行参数和环境变量: 
-    必填: 
-    --dataset: nq、hotpotqa、msmarco
-    --revision: FlashRAG 的 HuggingFace revision，会解析为 commit
-    可选，默认值如下: 
-    --split test (msmarco 强制为 train)
-    --cache-dir datasets/flashrag
-    --output-dir generated_resource/{dataset}
-    --target 1000
-    --initial-batch 1500
-    --refill-batch 500
-    --seed 100
-    --rebuild-index: 重建 SQLite 索引
+Use --help for sampling, source-cache, index, and output options.
 """
 
 from __future__ import annotations

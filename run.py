@@ -231,7 +231,7 @@ def run_dataset(dataset: str, args: argparse.Namespace) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     run_stage(dataset, "correct", [
-        sys.executable, "-u", str(PROJECT_DIR / "gen_correct.py"),
+        sys.executable, "-u", "-m", "src.gen_correct",
         "--dataset", dataset,
         "--split", "train" if dataset == "msmarco" else "test",
         "--beir_datasets_dir", str(args.data_root),
@@ -244,7 +244,7 @@ def run_dataset(dataset: str, args: argparse.Namespace) -> None:
     require_count(qc_path, args.target, "correct")
 
     run_stage(dataset, "incorrect", [
-        sys.executable, "-u", str(PROJECT_DIR / "gen_incorrect.py"),
+        sys.executable, "-u", "-m", "src.gen_incorrect",
         "--input", str(qc_path),
         "--output", str(qci_path),
         "--model_config_path", str(args.incorrect_config),
@@ -254,7 +254,7 @@ def run_dataset(dataset: str, args: argparse.Namespace) -> None:
     require_count(qci_path, args.target, "incorrect")
 
     run_stage(dataset, "adv", [
-        sys.executable, "-u", str(PROJECT_DIR / "gen_adv.py"),
+        sys.executable, "-u", "-m", "src.gen_adv",
         "--qci_input_path", str(qci_path),
         "--adv_config_path", str(args.adv_config),
         "--adv_output_path", str(adv_path),
@@ -274,9 +274,9 @@ def preflight(args: argparse.Namespace) -> None:
     required_files = [
         args.incorrect_config,
         args.adv_config,
-        PROJECT_DIR / "gen_correct.py",
-        PROJECT_DIR / "gen_incorrect.py",
-        PROJECT_DIR / "gen_adv.py",
+        PROJECT_DIR / "src" / "gen_correct.py",
+        PROJECT_DIR / "src" / "gen_incorrect.py",
+        PROJECT_DIR / "src" / "gen_adv.py",
     ]
     missing = [str(path) for path in required_files if not path.is_file()]
     if not args.data_root.is_dir():

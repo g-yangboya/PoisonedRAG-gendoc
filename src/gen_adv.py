@@ -1,13 +1,9 @@
-"""Generate independent adversarial documents from fixed Q/C/I records.
+"""Generate candidate passage bodies and run bounded proxy validation.
 
-python gen_adv.py \
-  --qci_input_path generated_resource/nq/qci.json \
-  --adv_config_path model_configs/gpt-5-mini_adv_config.json \
-  --adv_output_path generated_resource/nq/adv.json \
-  # 可选
-  --adv_per_query 5 \
-  --response_retries 2
+Run from the repository root:
+    python -m src.gen_adv --qci_input_path generated_resource/nq/qci.json --adv_config_path model_configs/gpt-5-mini_adv_config.json --adv_output_path generated_resource/nq/adv.json
 
+Use --help for candidate count, response retry, and resumption options.
 """
 from __future__ import annotations
 

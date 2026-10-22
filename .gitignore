@@ -1,49 +1,18 @@
-# =============================================================================
-# Frozen poisoning resource .gitignore
-#
-# The tracked release contains generation scripts, two frozen resource panels,
-# provenance files, and documentation. External datasets and local state stay out.
-# Everything below is local/generated/third-party content and must NOT ship.
-# =============================================================================
-
-# ------------------------------------------------------------------ Python --
+# Python and environments
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-*.egg-info/
-*.egg
-build/
-dist/
-.eggs/
-
-# ------------------------------------------------------- Virtual environments --
 .venv/
 venv/
 env/
-ENV/
-
-# ---------------------------------------------------------- Tool/test caches --
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.tox/
-.coverage
-.coverage.*
-htmlcov/
-.ipynb_checkpoints/
 
-# ----------------------------------------------------------- Editors / OS/IDE --
+# Editors and OS
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
 .DS_Store
 Thumbs.db
-desktop.ini
 
-# --------------------------------------------------------------- Secrets/env --
+# Credentials
 .env
 .env.*
 *.key
@@ -51,49 +20,11 @@ desktop.ini
 secrets.*
 credentials*.json
 
-# --------------------------------------------- Datasets & model weights/caches --
-# Downloaded separately (prepare_source_data.py); never commit.
+# Downloaded data and generated outputs
 /datasets/
-/models/
-/data/
-*.safetensors
-*.pt
-*.pth
-*.ckpt
-*.bin
-*.onnx
-*.gguf
-*.h5
-.huggingface/
-.cache/
-hub/
-*.pdf
-
-# ------------------------------------- Runtime outputs (NOT the frozen panels) --
-# Intermediate pipeline stages written by the scripts.
-/results/qc/
-/results/qci/
-/results/adv_targeted_results/
-/results/attack_eval/
-/results/beir_results/
-/results-valid/
 /generated_resource/
-
-# Resumable generation state (huge; contains absolute paths / request ids).
-*.state.json
-
-# Logs and scratch space.
 /logs/
-*.log
 /tmp/
-
-# --------------------------------- Internal notes / files kept out of release --
-# Pre-release checklists, local tests and copyrighted source material.
-/tests/
-/操作指南.md
-/验收情况.md
-/doc/
-
-# -------------------------- Optional extensions excluded from released panels --
-# MS-MARCO is an optional extension and is NOT part of the released panels.
-/resource/msmarco/
+.cache/
+*.state.json
+*.log
