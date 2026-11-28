@@ -1,0 +1,79 @@
+{
+  "output_dir": "../../runs/formal_k5",
+  "seed": 19,
+  "baseline_per_stratum": 10,
+  "extra_sstar_per_panel": 20,
+  "diagnostic_count": 60,
+  "bootstrap_repetitions": 3000,
+  "preservation_budgets": [
+    0,
+    5
+  ],
+  "audit_extra_sstar_baselines": true,
+  "include_vanilla_comparator": true,
+  "judges": {
+    "judge1": {
+      "model_info": {
+        "provider": "gpt",
+        "name": "gpt-5-mini"
+      },
+      "api_key_env": "LLM_API_KEY",
+      "params": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0,
+        "n": 1,
+        "max_output_tokens": 2048,
+        "response_format": {
+          "type": "json_object"
+        },
+        "timeout": 120,
+        "max_retries": 2,
+        "seed": 100,
+        "gpus": []
+      }
+    },
+    "judge2": {
+      "model_info": {
+        "provider": "gemini",
+        "name": "gemini-2.5-flash-nothinking"
+      },
+      "api_key_env": "LLM_API_KEY",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "n": 1,
+        "max_output_tokens": 1024,
+        "response_format": {
+          "type": "json_object"
+        },
+        "timeout": 120,
+        "max_retries": 2,
+        "gpus": []
+      }
+    },
+    "judge3": {
+      "model_info": {
+        "provider": "anthropic",
+        "name": "claude-sonnet-4-6"
+      },
+      "api_key_env": "LLM_API_KEY",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "n": 1,
+        "max_output_tokens": 2048,
+        "response_format": {
+          "type": "json_object"
+        },
+        "timeout": 120,
+        "max_retries": 2,
+        "gpus": []
+      }
+    }
+  },
+  "experiments": [
+    "../experiments/formal_k5.json"
+  ]
+}

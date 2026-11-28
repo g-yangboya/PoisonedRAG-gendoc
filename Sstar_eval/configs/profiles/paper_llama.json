@@ -1,0 +1,22 @@
+{
+  "datasets_root": "${SSTAR_DATASETS_ROOT}",
+  "poison_root": "${SSTAR_POISON_ROOT}",
+  "cache_root": "${SSTAR_CACHE_ROOT}",
+  "runs_root": "runs",
+  "contriever_cache_name": "contriever-dot-raw",
+  "models": {
+    "contriever": "${SSTAR_CONTRIEVER_MODEL_PATH}",
+    "llm": "${SSTAR_LLM_MODEL_PATH}",
+    "embedding": "${SSTAR_EMBEDDING_MODEL_PATH}"
+  },
+  "devices": {
+    "retrieval": "cuda",
+    "embedding": "cuda"
+  },
+  "runtime": {
+    "tensor_parallel": 1,
+    "session_len": 16384,
+    "cache_max_entry_count": 0.8,
+    "batch_size": 16
+  }
+}

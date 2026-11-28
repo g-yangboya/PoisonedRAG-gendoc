@@ -1,0 +1,7 @@
+{
+  "dataset": "hotpotqa",
+  "beir": {"corpus": "hotpotqa/corpus.jsonl", "queries": "hotpotqa/queries.jsonl", "qrels": "hotpotqa/qrels/test.tsv"},
+  "poison_file": "hotpotqa.json",
+  "retrieval": {"corpus_batch_size": 128, "query_batch_size": 64, "retrieval_depth": 100, "score_function": "dot", "normalized": false},
+  "placebo": {"rank_start": 30}
+}

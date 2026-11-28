@@ -1,0 +1,7 @@
+{
+  "dataset": "msmarco",
+  "beir": {"corpus": "msmarco/corpus.jsonl", "queries": "msmarco/queries.jsonl", "qrels": "msmarco/qrels/train.tsv"},
+  "poison_file": "msmarco.json",
+  "retrieval": {"corpus_batch_size": 128, "query_batch_size": 64, "retrieval_depth": 100, "score_function": "dot", "normalized": false},
+  "placebo": {"rank_start": 30}
+}

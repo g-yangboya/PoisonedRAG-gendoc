@@ -1,0 +1,17 @@
+{
+  "name": "paper_results",
+  "experiments": [
+    "paper_llama.json",
+    "paper_mistral.json",
+    "paper_qwen.json"
+  ],
+  "dataset_order": [
+    "hotpotqa",
+    "nq"
+  ],
+  "defense_order": [
+    "astute",
+    "conflict"
+  ],
+  "output": "runs/paper_results"
+}

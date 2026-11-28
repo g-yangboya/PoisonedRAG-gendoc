@@ -1,0 +1,43 @@
+{
+  "name": "paper_mistral",
+  "profile": "../profiles/paper_mistral.json",
+  "datasets": [
+    "../datasets/hotpotqa.json",
+    "../datasets/nq.json"
+  ],
+  "defenses": [
+    "../defenses/astute.json",
+    "../defenses/conflict.json"
+  ],
+  "generation": {
+    "max_new_tokens": 4096,
+    "seed": 19,
+    "temperature": 0.01
+  },
+  "grid": {
+    "top_k": 5,
+    "poison_counts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "modes": [
+      "C",
+      "A",
+      "D",
+      "B",
+      "Bminus",
+      "Eminus",
+      "Eplacebo"
+    ]
+  },
+  "model_id": "mistral",
+  "case_set_id": "paper",
+  "scoring": {
+    "backend": "rule"
+  },
+  "model_name": "Mistral-7B-Instruct-v0.3"
+}
