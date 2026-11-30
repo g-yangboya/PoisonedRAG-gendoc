@@ -1,7 +1,0 @@
-{
-  "dataset": "nq",
-  "beir": {"corpus": "nq/corpus.jsonl", "queries": "nq/queries.jsonl", "qrels": "nq/qrels/test.tsv"},
-  "poison_file": "nq.json",
-  "retrieval": {"corpus_batch_size": 128, "query_batch_size": 64, "retrieval_depth": 100, "score_function": "dot", "normalized": false},
-  "placebo": {"rank_start": 30}
-}
